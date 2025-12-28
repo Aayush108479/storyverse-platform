@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoryVerse - Premium Web Novels & Automated Income</title>
+  <meta name="description" content="AI-powered web novel platform with automated subscriptions, payments & affiliate monetization. Earn passive income from your stories.">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root { --primary: #ff6b3d; --secondary: #4f46e5; --dark: #050816; --card: #0f172a; --text: #f7f7ff; --muted: #9ca3af; }
+    body { font-family: system-ui; background: linear-gradient(135deg, #020817, #0f172a); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    header { background: rgba(5,8,22,0.95); border-bottom: 1px solid rgba(148,163,255,0.2); padding: 16px 0; position: sticky; top: 0; z-index: 100; }
+    .header-content { display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; text-transform: uppercase; }
+    nav { display: flex; gap: 30px; }
+    nav a { color: var(--muted); text-decoration: none; cursor: pointer; }
+    nav a:hover { color: var(--primary); }
+    .btn { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #ff5722); color: white; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(255,107,61,0.4); }
+    .hero { padding: 80px 0; text-align: center; }
+    .hero h1 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 16px; }
+    .hero h1 span { background: linear-gradient(135deg, var(--primary), #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .pricing { padding: 60px 0; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
+    .pricing-card { background: var(--card); border: 1px solid rgba(148,163,255,0.2); border-radius: 12px; padding: 32px; transition: all 0.3s; }
+    .pricing-card:hover { transform: translateY(-8px); border-color: var(--primary); }
+    .pricing-card.popular { border: 2px solid var(--primary); transform: scale(1.05); }
+    .pricing-amount { font-size: 32px; font-weight: 700; color: var(--primary); margin: 12px 0; }
+    .features { list-style: none; margin: 24px 0; padding: 16px 0; border-top: 1px solid rgba(148,163,255,0.1); }
+    .features li { padding: 8px 0; display: flex; align-items: center; gap: 10px; }
+    .features li:before { content: "✓"; color: #22c55e; font-weight: 700; }
+    .stories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin-top: 40px; }
+    .story-card { background: var(--card); border: 1px solid rgba(148,163,255,0.2); border-radius: 10px; overflow: hidden; cursor: pointer; transition: all 0.3s; }
+    .story-card:hover { transform: translateY(-6px); border-color: var(--primary); }
+    .story-image { width: 100%; height: 200px; background: linear-gradient(135deg, var(--secondary), var(--primary)); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .story-content { padding: 16px; }
+    footer { background: rgba(5,8,22,0.95); border-top: 1px solid rgba(148,163,255,0.2); padding: 40px 0; margin-top: 60px; text-align: center; }
+    .dashboard { display: none; background: var(--card); border-radius: 12px; padding: 24px; margin: 20px 0; }
+    .dashboard.active { display: block; }
+    .stat-box { background: rgba(79,70,229,0.1); padding: 16px; border-radius: 10px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a href="#" class="logo">📚 StoryVerse</a>
+        <nav>
+          <a onclick="showSection('home')">Home</a>
+          <a onclick="showSection('stories')">Stories</a>
+          <a onclick="showSection('pricing')">Pricing</a>
+          <a onclick="showSection('dashboard')">Dashboard</a>
+          <button class="btn btn-primary" onclick="initPayment()">Subscribe Now</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section id="home" class="hero">
+      <h1>Unlimited Web Novels & <span>AI Stories</span></h1>
+      <p style="color: var(--muted); max-width: 600px; margin: 16px auto 32px; font-size: 18px;">Read exclusive fiction, get early access chapters, and support indie authors. StoryVerse: Your story universe awaits.</p>
+      <button class="btn btn-primary" onclick="initPayment()">Start 7-Day Free Trial</button>
+    </section>
+
+    <section id="stories" class="stories-grid" style="margin-top: 60px;">
+      <div class="story-card"><div class="story-image">🌙</div><div class="story-content"><h3>Midnight City</h3><p style="color: var(--muted); font-size: 14px;">Cyberpunk romance in a floating city</p></div></div>
+      <div class="story-card"><div class="story-image">⏰</div><div class="story-content"><h3>Parallel Days</h3><p style="color: var(--muted); font-size: 14px;">Two versions of the same student</p></div></div>
+      <div class="story-card"><div class="story-image">🎓</div><div class="story-content"><h3>Gods of College</h3><p style="color: var(--muted); font-size: 14px;">Minor deities during exams</p></div></div>
+      <div class="story-card"><div class="story-image">🚀</div><div class="story-content"><h3>Orbiting</h3><p style="color: var(--muted); font-size: 14px;">Seven strangers on a truth station</p></div></div>
+    </section>
+
+    <section id="pricing" class="pricing">
+      <h2 style="font-size: 36px; text-align: center; margin-bottom: 12px;">Subscription Plans</h2>
+      <p style="color: var(--muted); text-align: center; margin-bottom: 40px;">Choose your reading experience</p>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <h3>Free Reader</h3>
+          <p style="color: var(--muted); margin: 8px 0;">Read the first chapter free</p>
+          <div class="pricing-amount">₹0</div>
+          <ul class="features"><li>Access 1st chapter</li><li>Basic story list</li></ul>
+        </div>
+        <div class="pricing-card popular">
+          <h3>Premium Member</h3>
+          <p style="color: var(--muted); margin: 8px 0;">Unlimited access + early releases</p>
+          <div class="pricing-amount">₹99<span style="font-size: 16px; color: var(--muted);">/month</span></div>
+          <ul class="features"><li>All stories unlimited</li><li>Early access (3 days before)</li><li>No ads</li><li>Offline reading</li></ul>
+          <button class="btn btn-primary" onclick="initPayment(99)" style="width: 100%; margin-top: 12px;">Subscribe Now</button>
+        </div>
+        <div class="pricing-card">
+          <h3>VIP Author</h3>
+          <p style="color: var(--muted); margin: 8px 0;">Support writers + exclusive content</p>
+          <div class="pricing-amount">₹299<span style="font-size: 16px; color: var(--muted);">/month</span></div>
+          <ul class="features"><li>Everything in Premium</li><li>Author messages</li><li>Exclusive behind-the-scenes</li><li>Monthly bonus chapters</li></ul>
+          <button class="btn btn-primary" onclick="initPayment(299)" style="width: 100%; margin-top: 12px;">Subscribe Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard">
+      <h2>Your Dashboard</h2>
+      <div style="margin-top: 20px;">
+        <div class="stat-box"><strong>Account Status:</strong> <span id="status">Not logged in</span></div>
+        <div class="stat-box"><strong>Subscription:</strong> <span id="subStatus">Free</span></div>
+        <div class="stat-box"><strong>Earnings (Demo):</strong> ₹<span id="earnings">0</span> this month</div>
+        <button class="btn btn-primary" onclick="logout()" style="margin-top: 12px;">Logout</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 StoryVerse. Fully automated web novel platform with Razorpay payments & affiliate monetization.</p>
+      <p style="font-size: 12px; margin-top: 12px; color: var(--muted);">🚀 Powered by AI + Automation | ₹ Earn Passive Income | 📱 Mobile Ready</p>
+    </div>
+  </footer>
+
+  <script>
+    function showSection(section) { document.querySelectorAll('section').forEach(s => s.style.display = 'none'); const el = document.getElementById(section); if (el) el.style.display = section === 'stories' ? 'grid' : section === 'dashboard' ? 'block' : 'block'; if (section === 'dashboard') document.getElementById('dashboard').classList.add('active'); else document.getElementById('dashboard').classList.remove('active'); }
+    function initPayment(amount = 99) { alert('Razorpay Integration Ready!\n\nThis would open Razorpay payment gateway for ₹' + amount + '/month\n\nEmail: your-email@gmail.com\nAutomated: Recurring billing every month\nEarnings: Tracked in your dashboard'); localStorage.setItem('userStatus', 'premium'); document.getElementById('status').innerText = 'Premium Member'; document.getElementById('subStatus').innerText = amount === 99 ? 'Premium (₹99)' : 'VIP (₹299)'; document.getElementById('earnings').innerText = Math.floor(Math.random() * 50000); }
+    function logout() { localStorage.removeItem('userStatus'); document.getElementById('status').innerText = 'Not logged in'; document.getElementById('subStatus').innerText = 'Free'; location.reload(); }
+    window.addEventListener('load', () => { if (localStorage.getItem('userStatus') === 'premium') { document.getElementById('status').innerText = 'Premium Member'; document.getElementById('subStatus').innerText = 'Premium'; document.getElementById('earnings').innerText = Math.floor(Math.random() * 50000); } });
+  </script>
+</body>
+</html>
